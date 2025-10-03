@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uso de APIs Gratuitas para Pruebas</title>
+    <!-- Tailwind CSS para un diseño moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Script para resaltar sintaxis de código (prism.js) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <style>
+        /* Estilos personalizados y configuración de la fuente */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Color de fondo gris claro */
+        }
+        .code-block {
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Encabezado -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-900">APIs con AndroidStudio</h1>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="container mx-auto px-6 py-12">
+        <section class="text-center">
+            <h2 class="text-4xl font-extrabold text-indigo-700 mb-4">APIs Gratuitas: Perfecto para empezar con tus Proyectos</h2>
+            <p class="max-w-3xl mx-auto text-lg text-gray-600">
+                Las APIs públicas y gratuitas son herramientas esenciales para desarrolladores. Permiten probar, aprender y construir prototipos sin la necesidad de crear un backend desde cero, ahorrando tiempo y recursos valiosos.
+            </p>
+        </section>
+
+        <!-- Sección del Caso Práctico -->
+        <section class="mt-16 bg-white p-8 rounded-xl shadow-lg">
+            <h3 class="text-3xl font-bold mb-6 text-center">Caso Práctico: App de Android con Kotlin</h3>
+            <p class="text-center text-gray-600 mb-10 max-w-2xl mx-auto">
+                Para demostrar cómo se integran estas APIs, creamos una aplicación simple en Android Studio usando Kotlin. El objetivo es mostrar una lista de "publicaciones" junto a una imagen de una mascota, consumiendo datos de dos APIs diferentes.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-10 items-start">
+                <!-- Columna 1: JSONPlaceholder para datos de texto -->
+                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                    <div class="flex items-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-500 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                        <h4 class="text-xl font-semibold">1. JSONPlaceholder para Posts</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        Usamos <a href="https://jsonplaceholder.typicode.com/" target="_blank" class="text-indigo-600 hover:underline font-medium">JSONPlaceholder</a> para obtener datos falsos (mock data) en formato JSON. Específicamente, consumimos el recurso <code class="bg-gray-200 text-sm p-1 rounded">/posts</code> para simular una lista de publicaciones.
+                    </p>
+                    <p class="text-gray-600 mb-4">
+                        La estructura de datos que recibimos es simple y predecible, ideal para crear modelos en Kotlin.
+                    </p>
+                    <div class="code-block">
+                        <pre><code class="language-json">
+[
+  {
+    "userId": 1,
+    "id": 1,
+    "title": "sunt aut facere...",
+    "body": "quia et suscipit..."
+  },
+  {
+    "userId": 1,
+    "id": 2,
+    "title": "qui est esse",
+    "body": "est rerum tempore..."
+  }
+]
+                        </code></pre>
+                    </div>
+                </div>
+
+                <!-- Columna 2: API de Imágenes de Mascotas -->
+                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                     <div class="flex items-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-green-500 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14" /></svg>
+                        <h4 class="text-xl font-semibold">2. API de Imágenes de Mascotas</h4>
+                    </div>
+
+                    <!-- Nota destacada -->
+                    <div class="bg-blue-100 border-l-4 border-blue-500 text-blue-700 p-4 rounded-md mb-4" role="alert">
+                        <p class="font-bold">Nota Importante</p>
+                        <p>Se decidió utilizar la API de DogCEO debido a que el recurso /photos de JSONplaceholder no tiene URLs de imágenes funcionales actualmente.</p>
+                    </div>
+
+                    <p class="text-gray-600 mb-4">
+                        Para las imágenes, se utilizó la API gratuita <a href="https://dog.ceo/dog-api/" target="_blank" class="text-indigo-600 hover:underline font-medium">Dog CEO API</a>, que proporciona imágenes de perros. A diferencia de un enlace directo, esta API devuelve un objeto JSON con la URL de la imagen.
+                    </p>
+                    <p class="text-gray-600 mb-4">
+                        Se realiza una petición al endpoint <code class="bg-gray-200 text-sm p-1 rounded">/api/breeds/image/random</code> para obtener una imagen aleatoria para cada post.
+                    </p>
+                    <div class="text-center">
+                        <img src="https://images.dog.ceo/breeds/terrier-norwich/n02094258_1003.jpg" alt="Perro de ejemplo de Dog CEO API" class="rounded-lg shadow-md mx-auto mb-2 w-full max-w-xs object-cover h-48">
+                        <p class="text-sm text-gray-500 mt-2">Ejemplo de imagen obtenida de la API.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Implementación en Kotlin -->
+            <div class="mt-12">
+                <h4 class="text-2xl font-bold text-center mb-6">Implementación en Kotlin</h4>
+                <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">
+                    En Android Studio, se usa una librería como <strong class="font-semibold">Retrofit</strong> para manejar las peticiones de red. Primero, definimos un modelo de datos (Data Class) para mapear el JSON.
+                </p>
+                <div class="code-block max-w-2xl mx-auto">
+                    <pre><code class="language-kotlin">
+// Modelo de datos para un Post
+data class Post(
+    val userId: Int,
+    val id: Int,
+    val title: String,
+    val body: String
+)
+
+// Interfaz de servicio para Retrofit
+interface ApiService {
+    // La llamada para los posts
+    @GET("posts")
+    suspend fun getPosts(): Response<List<Post>>
+
+    // La llamada para las imágenes de perros
+    @GET("breeds/image/random/10") // Traeremos 10 imágenes
+    suspend fun getDogImages(): Response<DogApiResponse>
+}
+                    </code></pre>
+                </div>
+                 <p class="text-center text-gray-600 mt-8 max-w-2xl mx-auto">
+                    Luego, en el <strong class="font-semibold">ViewModel</strong> o repositorio, se hace la llamada a la API. Finalmente, en el <strong class="font-semibold">Adapter</strong> del RecyclerView, se asigna el título y cuerpo del post, y se construye la URL de la imagen para cargarla con una librería como <strong class="font-semibold">Glide</strong>.
+                </p>
+            </div>
+        </section>
+
+        <!-- Sección de Capturas de Pantalla -->
+        <section class="mt-16">
+            <h3 class="text-3xl font-bold mb-8 text-center">Capturas de Pantalla de la Aplicación</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Captura 1 -->
+                <div class="bg-white p-4 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                    <img src="img/Screenshot_20251003_004454_app Api JSON.jpg" alt="Captura de pantalla 1 de la aplicación" class="rounded-lg w-full">
+                    <p class="text-center mt-2 font-medium text-gray-700">Captura de pantalla Nro 1</p>
+                </div>
+                <!-- Captura 2 -->
+                <div class="bg-white p-4 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                    <img src="img/Screenshot_20251003_004504_app Api JSON.jpg" alt="Captura de pantalla 2 de la aplicación" class="rounded-lg w-full">
+                    <p class="text-center mt-2 font-medium text-gray-700">Captura de pantalla Nro 2</p>
+                </div>
+                <!-- Captura 3 -->
+                <div class="bg-white p-4 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                    <img src="img/Screenshot_20251003_004514_app Api JSON.jpg" alt="Captura de pantalla 3 de la aplicación" class="rounded-lg w-full">
+                    <p class="text-center mt-2 font-medium text-gray-700">Captura de pantalla Nro 3</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Comprobante de Pago -->
+        <section class="mt-16 bg-white p-8 rounded-xl shadow-lg">
+            <h3 class="text-3xl font-bold mb-6 text-center">Comprobante de Pago</h3>
+            <div class="flex justify-center">
+                 <img src="img/IMG-20251002-WA0008.jpg" alt="Imagen de un comprobante de pago" class="rounded-lg shadow-md border-2 border-gray-200">
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-6 py-4 text-center">
+            <p>&copy; 2025 - Creado por Anthony Barrera.</p>
+            <p class="text-sm text-gray-400">Página diseñada por SethTech.</p>
+        </div>
+    </footer>
+
+    <!-- Script de Prism.js para resaltado de código -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-kotlin.min.js"></script>
+</body>
+</html>
+
